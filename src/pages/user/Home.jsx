@@ -254,7 +254,7 @@ function Hero() {
   }, []);
 
   const stats = [
-    { v:"4+",  l:"Years Experience" },
+    { v:"1+",  l:"Years Experience" },
     { v:"14+", l:"Projects Shipped"  },
     { v:"10+", l:"Smart Contracts"   },
     { v:"4",   l:"Chains Deployed"   },

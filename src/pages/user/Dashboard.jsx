@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../../components/Navbar";
 import { fetchMyProjects, fetchChatRoom } from "../../apis/Clientapi";
-import {useClientSocket} from "../../hooks/useClientSocket";
+import {useClientSocket} from "../../hooks/Useclientsocket";
 
 /* ── Design Tokens ────────────────────────────────────────────────────────── */
 const T = {

@@ -5,7 +5,7 @@ import { PublicKey, SystemProgram, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { BN } from "@coral-xyz/anchor";
 import Navbar from "../../components/Navbar";
 import { submitProject, recordEscrowCreated } from "../../apis/Clientapi";
-import { getProgram, findProjectPDA } from "../../utils/solanaEscrow";
+import { getProgram, findProjectPDA } from "../../utils/Solanaescrow";
 import SpaceCanvas from "../../components/SpaceCanvas";
 
 const T = {

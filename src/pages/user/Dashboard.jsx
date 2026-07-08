@@ -4,7 +4,7 @@ import Navbar from "../../components/Navbar";
 import { fetchMyProjects, fetchChatRoom, recordMilestoneApproval, submitProject } from "../../apis/Clientapi";
 import { useClientSocket } from "../../hooks/Useclientsocket";
 import { useWallet, useConnection } from "@solana/wallet-adapter-react";
-import { clientApproveMilestoneOnChain } from "../../utils/solanaEscrow";
+import { clientApproveMilestoneOnChain } from "../../utils/Solanaescrow";
 import SpaceCanvas from "../../components/SpaceCanvas";
 
 /* ─────────────────────────────────────────────────────────────────────────────

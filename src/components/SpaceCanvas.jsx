@@ -7,19 +7,15 @@ export default function SpaceCanvas() {
     const cvs = ref.current;
     if (!cvs) return;
     const ctx = cvs.getContext("2d");
+    if (!ctx) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf;
-
-    const resize = () => {
-      cvs.width = window.innerWidth;
-      cvs.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
+    let visible = false;
 
     // Stars array
     const stars = Array.from({ length: 100 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
+      x: Math.random(),
+      y: Math.random(),
       r: Math.random() * 1.5 + 0.5,
       alpha: Math.random(),
       speed: Math.random() * 0.015 + 0.005,
@@ -29,7 +25,7 @@ export default function SpaceCanvas() {
     // Orbiting details
     let angle = 0;
 
-    const tick = () => {
+    const draw = () => {
       const W = cvs.width, H = cvs.height;
       ctx.clearRect(0, 0, W, H);
 
@@ -45,7 +41,7 @@ export default function SpaceCanvas() {
         }
 
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
         ctx.fill();
       });
@@ -130,13 +126,36 @@ export default function SpaceCanvas() {
       ctx.fill();
 
       angle += 0.0012;
+    };
+
+    const tick = () => {
+      draw();
       raf = requestAnimationFrame(tick);
     };
-    tick();
+
+    const update = () => {
+      cancelAnimationFrame(raf);
+      cvs.width = cvs.clientWidth;
+      cvs.height = cvs.clientHeight;
+      if (visible && !motion.matches) tick();
+      else draw();
+    };
+
+    const sizeObserver = new ResizeObserver(update);
+    sizeObserver.observe(cvs);
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    visibilityObserver.observe(cvs);
+    motion.addEventListener("change", update);
+    update();
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      sizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      motion.removeEventListener("change", update);
     };
   }, []);
 
@@ -144,13 +163,12 @@ export default function SpaceCanvas() {
     <canvas
       ref={ref}
       style={{
-        position: "fixed",
+        position: "absolute",
         inset: 0,
-        width: "100vw",
-        height: "100vh",
+        width: "100%",
+        height: "100%",
         pointerEvents: "none",
-        opacity: 0.8,
-        zIndex: 0,
+        opacity: 0.42,
       }}
     />
   );

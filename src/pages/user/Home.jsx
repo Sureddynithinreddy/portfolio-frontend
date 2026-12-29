@@ -11,7 +11,11 @@ const navigation = [
 ];
 
 const filters = ["All", "DevOps", "Blockchain", "Full-stack"];
-const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
+const resumes = [
+  { label: "DevOps Engineer", file: "resume-devops.pdf" },
+  { label: "Full-Stack Developer (Web2)", file: "resume-web2.pdf" },
+  { label: "Blockchain Engineer (Web3)", file: "resume.pdf" },
+];
 const emailUrl = `mailto:${contact.email}`;
 
 function NavigationLinks() {
@@ -68,7 +72,33 @@ function PortfolioHeader() {
   );
 }
 
-function Hero() {
+function ResumeDialog({ dialogRef }) {
+  return (
+    <dialog ref={dialogRef} className="portfolio-resumes" aria-labelledby="resumes-heading" closedby="any">
+      <div className="portfolio-resumes__header">
+        <h2 id="resumes-heading">Choose a résumé</h2>
+        <button type="button" aria-label="Close résumé selector" onClick={() => dialogRef.current.close()}>×</button>
+      </div>
+      <ul>
+        {resumes.map(({ label, file }) => (
+          <li key={file}>
+            <a
+              href={import.meta.env.BASE_URL + file}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => dialogRef.current.close()}
+            >
+              {label} <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (PDF, opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </dialog>
+  );
+}
+
+function Hero({ showResumes }) {
   return (
     <section className="portfolio-hero" aria-labelledby="portfolio-name">
       <div className="portfolio-hero__sky" aria-hidden="true"><SpaceCanvas /></div>
@@ -84,9 +114,9 @@ function Hero() {
             <a className="portfolio-button portfolio-button--primary" href="#projects">
               Explore my work <span aria-hidden="true">↓</span>
             </a>
-            <a className="portfolio-button portfolio-button--outline" href={resumeUrl}>
-              View résumé <span aria-hidden="true">↗</span>
-            </a>
+            <button type="button" className="portfolio-button portfolio-button--outline" aria-haspopup="dialog" onClick={showResumes}>
+              View résumés <span aria-hidden="true">↗</span>
+            </button>
           </div>
         </div>
         <div className="portfolio-portrait-stage">
@@ -197,7 +227,7 @@ function Projects() {
   );
 }
 
-function Experience() {
+function Experience({ showResumes }) {
   return (
     <section className="portfolio-section portfolio-section--band" id="experience" tabIndex={-1} aria-labelledby="experience-heading">
       <div className="portfolio-shell portfolio-split">
@@ -206,7 +236,9 @@ function Experience() {
             <p className="portfolio-eyebrow">Career</p>
             <h2 id="experience-heading">Experience<span>.</span></h2>
           </div>
-          <a className="portfolio-text-link" href={resumeUrl}>View full résumé <span aria-hidden="true">↗</span></a>
+          <button type="button" className="portfolio-text-link" aria-haspopup="dialog" onClick={showResumes}>
+            View résumés <span aria-hidden="true">↗</span>
+          </button>
         </div>
         <div className="portfolio-timeline">
           {experience.map(job => (
@@ -294,6 +326,9 @@ function Contact() {
 }
 
 export default function Home() {
+  const resumeDialog = useRef(null);
+  const showResumes = () => resumeDialog.current.showModal();
+
   useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
     target?.scrollIntoView({ behavior: "instant" });
@@ -304,12 +339,13 @@ export default function Home() {
       <a className="portfolio-skip" href="#main-content">Skip to content</a>
       <PortfolioHeader />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
+        <Hero showResumes={showResumes} />
         <Projects />
-        <Experience />
+        <Experience showResumes={showResumes} />
         <About />
         <Contact />
       </main>
+      <ResumeDialog dialogRef={resumeDialog} />
       <footer className="portfolio-shell portfolio-footer">
         <p>© {new Date().getFullYear()} Nithin Sureddy</p>
         <a className="portfolio-text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a>

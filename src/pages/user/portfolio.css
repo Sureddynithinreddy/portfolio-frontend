@@ -184,6 +184,58 @@ html:has(.portfolio) {
   color: var(--accent);
 }
 
+.portfolio-resumes {
+  width: min(420px, calc(100% - 32px));
+  margin: auto;
+  padding: 22px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 20px 65px #0008;
+}
+
+.portfolio-resumes::backdrop {
+  background: #05070ac9;
+  backdrop-filter: blur(5px);
+}
+
+.portfolio-resumes__header,
+.portfolio-resumes a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.portfolio-resumes__header {
+  margin-bottom: 12px;
+}
+
+.portfolio-resumes__header h2 {
+  font-size: 1.4rem;
+  letter-spacing: -.04em;
+}
+
+.portfolio-resumes__header button {
+  width: 40px;
+  height: 40px;
+  font-size: 1.6rem;
+  color: var(--muted);
+}
+
+.portfolio-resumes a {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+  font-weight: 600;
+}
+
+.portfolio-resumes a:hover,
+.portfolio-resumes button:hover,
+.portfolio-resumes a span {
+  color: var(--accent);
+}
+
 .portfolio-hero {
   isolation: isolate;
   border-bottom: 1px solid var(--line);
